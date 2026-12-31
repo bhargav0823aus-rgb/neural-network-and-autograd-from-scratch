@@ -82,6 +82,12 @@ The two charts show **overfitting**. The loss on the training data keeps falling
 - **Small nudges.** For 15 different calculations, the tests change each input a tiny bit, see how much the result moves, and compare that with the gradient.
 - **PyTorch.** A three-layer network gives the same gradients here and in PyTorch, to six decimal places. So does the Adam learning rule.
 
+## Code map
+
+![Every file and function](docs/code-map.png)
+
+Each box is a file. Orange boxes are the ones you run, and arrows show which file uses which. **[Read the full guide](docs/CODE_MAP.md)** for what each of the 53 functions, classes and methods does, why it is there, and what uses it.
+
 ## Run it
 
 ```bash
