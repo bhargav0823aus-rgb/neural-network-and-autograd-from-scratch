@@ -1,9 +1,5 @@
 # Tiny Autograd
 
-<!-- series -->
-*Project 13 of 20 in my NLP from scratch series. Previous: [The Short Version](https://github.com/bhargav0823aus-rgb/the-short-version) · next: [Networks With Memory](https://github.com/bhargav0823aus-rgb/networks-with-memory)*
-<!-- /series -->
-
 Every neural network learns the same way. Work out how wrong it is, then nudge its numbers in the direction that makes it less wrong. A network can have millions of numbers, so who works out all those directions?
 
 Libraries such as PyTorch do it automatically. This project shows how, by building a small version from scratch in NumPy: an engine that takes ordinary maths and works out **every gradient by itself**. Then it uses that engine to train a real text classifier.
@@ -72,7 +68,7 @@ After 40 steps it has found a nearly straight line. After 500 it has bent the li
 
 | Method | Accuracy on 872 new sentences | 95% interval |
 |---|---|---|
-| Logistic regression ([my earlier project](https://github.com/bhargav0823aus-rgb/good-review-bad-review)) | 81.4% | 79.0 to 84.1 |
+| Logistic regression ([Good Review, Bad Review](https://github.com/bhargav0823aus-rgb/good-review-bad-review)) | 81.4% | 79.0 to 84.1 |
 | **This network** | **82.1%** | 79.6 to 84.8 |
 
 A little better, but the intervals overlap, so it may just be luck. Averaging the words still throws away their order, which is the real limit.
@@ -121,44 +117,3 @@ It runs on the CPU only, has no convolutions, and keeps the whole history of a c
 - Iyyer et al., *Deep Unordered Composition Rivals Syntactic Methods for Text Classification* (2015), for the averaging network
 - Kingma and Ba, *Adam* (2014)
 - SST-2: Socher et al. (2013)
-
-<!-- series -->
-## The whole series
-
-<details>
-<summary>All 20 projects</summary>
-
-**Text basics**
-
-1. [Cleaning Messy Text](https://github.com/bhargav0823aus-rgb/cleaning-messy-text): tokeniser, sentence splitter, stemmer
-2. [Three Ways to Split Words](https://github.com/bhargav0823aus-rgb/three-ways-to-split-words): BPE, WordPiece, Unigram
-3. [Build a Search Engine](https://github.com/bhargav0823aus-rgb/build-a-search-engine): inverted index, TF-IDF, BM25
-4. [Fix My Spelling](https://github.com/bhargav0823aus-rgb/fix-my-spelling): edit distance, noisy channel
-5. [Predict the Next Word](https://github.com/bhargav0823aus-rgb/predict-the-next-word): n-grams, Kneser-Ney
-
-**Classic machine learning**
-
-6. [Is This Spam?](https://github.com/bhargav0823aus-rgb/is-this-spam): Naive Bayes
-7. [Good Review, Bad Review](https://github.com/bhargav0823aus-rgb/good-review-bad-review): logistic regression
-8. [Name That Word Type](https://github.com/bhargav0823aus-rgb/name-that-word-type): hidden Markov model, Viterbi
-9. [Find the Names](https://github.com/bhargav0823aus-rgb/find-the-names): conditional random field
-10. [How Sentences Fit Together](https://github.com/bhargav0823aus-rgb/how-sentences-fit-together): dependency parser
-11. [What Is This About?](https://github.com/bhargav0823aus-rgb/what-is-this-about): LDA topic model
-12. [The Short Version](https://github.com/bhargav0823aus-rgb/the-short-version): TextRank, ROUGE
-
-**Neural networks**
-
-13. **Tiny Autograd**: automatic differentiation (you are here)
-14. [Networks With Memory](https://github.com/bhargav0823aus-rgb/networks-with-memory): RNN, GRU, LSTM
-15. [Reading With Filters](https://github.com/bhargav0823aus-rgb/reading-with-filters): convolutional network
-16. [Translate With Attention](https://github.com/bhargav0823aus-rgb/translate-with-attention): seq2seq with attention, BLEU
-
-**Modern language models**
-
-17. [BERT in Miniature](https://github.com/bhargav0823aus-rgb/bert-in-miniature): masked language model
-18. [Fine-Tune With Less](https://github.com/bhargav0823aus-rgb/fine-tune-with-less): LoRA
-19. [Choosing the Next Word](https://github.com/bhargav0823aus-rgb/choosing-the-next-word): beam search, top-p, speculative decoding
-20. [Teach by Preference](https://github.com/bhargav0823aus-rgb/teach-by-preference): DPO
-
-</details>
-<!-- /series -->
