@@ -25,29 +25,29 @@ The engine: numbers that remember how they were made.
 | Name | What it does | Why it is there | Used by |
 |---|---|---|---|
 | [`fit()`](../src/autodiff/tensor.py#L10) | Adds up a gradient that belongs to a number which was copied | NumPy quietly copies small tables to match large ones | `Tensor.backward` |
-| [`class Tensor`](../src/autodiff/tensor.py#L20) | A table of numbers that knows its history | Everything in this project is made of these | `Averager.__init__` in reviews.py, `Layer.parameters` in nn.py, `Linear.__init__` in nn.py, `learning` in plots.py |
-| [`.__init__()`](../src/autodiff/tensor.py#L21) | Stores the numbers, the parents and the rule for going back | This is the memory that makes gradients possible |  |
-| [`.__add__()`](../src/autodiff/tensor.py#L28) | Adds two tensors | Passes the gradient on, unchanged |  |
-| [`.__mul__()`](../src/autodiff/tensor.py#L32) | Multiplies two tensors | Each side gets the gradient times the other side |  |
-| [`.__pow__()`](../src/autodiff/tensor.py#L36) | Raises to a fixed power | Used for squared errors and division |  |
-| [`.__matmul__()`](../src/autodiff/tensor.py#L39) | Multiplies two tables | The main step in every network layer |  |
-| [`.exp()`](../src/autodiff/tensor.py#L43) | e to the power of each number | Its gradient is its own answer |  |
-| [`.log()`](../src/autodiff/tensor.py#L47) | The natural logarithm | Turns chances into losses |  |
-| [`.tanh()`](../src/autodiff/tensor.py#L50) | Squashes numbers between -1 and 1 | One of the two bends between layers |  |
-| [`.relu()`](../src/autodiff/tensor.py#L54) | Replaces negative numbers with zero | The other bend, and the simpler one |  |
-| [`.sum()`](../src/autodiff/tensor.py#L58) | Adds up all numbers, or along one direction | Copies the gradient back to every number |  |
-| [`.reshape()`](../src/autodiff/tensor.py#L65) | Changes the shape without changing the numbers | The gradient is reshaped back |  |
-| [`.T()`](../src/autodiff/tensor.py#L69) | Swaps rows and columns | The gradient is swapped back |  |
-| [`.rows()`](../src/autodiff/tensor.py#L72) | Picks rows by number | This is how word vectors are looked up |  |
-| [`.log_softmax()`](../src/autodiff/tensor.py#L80) | Turns scores into log chances | Done in one step to avoid numbers that are too large |  |
-| [`.__neg__()`](../src/autodiff/tensor.py#L89) | Changes the sign | Built from multiplication, so it needs no rule of its own |  |
-| [`.__sub__()`](../src/autodiff/tensor.py#L92) | Subtracts | Built from addition and the sign change |  |
-| [`.__rsub__()`](../src/autodiff/tensor.py#L95) | Subtracts a tensor from a plain number | Lets you write 1 - x |  |
-| [`.__truediv__()`](../src/autodiff/tensor.py#L98) | Divides | Built from multiplication and power |  |
-| [`.mean()`](../src/autodiff/tensor.py#L101) | Averages | Built from sum |  |
-| [`.history()`](../src/autodiff/tensor.py#L106) | Lists everything that led to this tensor, oldest first | The backward walk needs the right order |  |
-| [`.backward()`](../src/autodiff/tensor.py#L119) | Fills in the gradient of every tensor in the history | The heart of the project: the chain rule, automated |  |
-| [`wrap()`](../src/autodiff/tensor.py#L133) | Turns a plain number into a tensor | Lets you mix numbers and tensors | `Tensor.__add__`, `Tensor.__mul__`, `Tensor.__rsub__`, `Tensor.__sub__` |
+| [`class Tensor`](../src/autodiff/tensor.py#L20) | A table of numbers that knows its history | Everything in this project is made of these | `Averager.__init__` in reviews.py, `Layer.parameters` in nn.py, `Linear.__init__` in nn.py, `learning` in plots.py and 2 more |
+| [`.__init__()`](../src/autodiff/tensor.py#L21) | Stores the numbers, the parents and the rule for going back | This is the memory that makes gradients possible | runs when you create one |
+| [`.__add__()`](../src/autodiff/tensor.py#L28) | Adds two tensors | Passes the gradient on, unchanged | runs for `a + b` |
+| [`.__mul__()`](../src/autodiff/tensor.py#L32) | Multiplies two tensors | Each side gets the gradient times the other side | runs for `a * b` |
+| [`.__pow__()`](../src/autodiff/tensor.py#L36) | Raises to a fixed power | Used for squared errors and division | runs for `a ** n` |
+| [`.__matmul__()`](../src/autodiff/tensor.py#L39) | Multiplies two tables | The main step in every network layer | runs for `a @ b` |
+| [`.exp()`](../src/autodiff/tensor.py#L43) | e to the power of each number | Its gradient is its own answer | any code that has one |
+| [`.log()`](../src/autodiff/tensor.py#L47) | The natural logarithm | Turns chances into losses | any code that has one |
+| [`.tanh()`](../src/autodiff/tensor.py#L50) | Squashes numbers between -1 and 1 | One of the two bends between layers | any code that has one |
+| [`.relu()`](../src/autodiff/tensor.py#L54) | Replaces negative numbers with zero | The other bend, and the simpler one | any code that has one |
+| [`.sum()`](../src/autodiff/tensor.py#L58) | Adds up all numbers, or along one direction | Copies the gradient back to every number | `.mean()` |
+| [`.reshape()`](../src/autodiff/tensor.py#L65) | Changes the shape without changing the numbers | The gradient is reshaped back | any code that has one |
+| [`.T()`](../src/autodiff/tensor.py#L69) | Swaps rows and columns | The gradient is swapped back | any code that has one |
+| [`.rows()`](../src/autodiff/tensor.py#L72) | Picks rows by number | This is how word vectors are looked up | any code that has one |
+| [`.log_softmax()`](../src/autodiff/tensor.py#L80) | Turns scores into log chances | Done in one step to avoid numbers that are too large | any code that has one |
+| [`.__neg__()`](../src/autodiff/tensor.py#L89) | Changes the sign | Built from multiplication, so it needs no rule of its own | runs for `-a` |
+| [`.__sub__()`](../src/autodiff/tensor.py#L92) | Subtracts | Built from addition and the sign change | runs for `a - b` |
+| [`.__rsub__()`](../src/autodiff/tensor.py#L95) | Subtracts a tensor from a plain number | Lets you write 1 - x | runs for `1 - a` |
+| [`.__truediv__()`](../src/autodiff/tensor.py#L98) | Divides | Built from multiplication and power | runs for `a / b` |
+| [`.mean()`](../src/autodiff/tensor.py#L101) | Averages | Built from sum | any code that has one |
+| [`.history()`](../src/autodiff/tensor.py#L106) | Lists everything that led to this tensor, oldest first | The backward walk needs the right order | `.backward()` |
+| [`.backward()`](../src/autodiff/tensor.py#L119) | Fills in the gradient of every tensor in the history | The heart of the project: the chain rule, automated | any code that has one |
+| [`wrap()`](../src/autodiff/tensor.py#L133) | Turns a plain number into a tensor | Lets you mix numbers and tensors | `Tensor.__add__`, `Tensor.__mul__`, `Tensor.__rsub__`, `Tensor.__sub__` and 1 more |
 | [`cross_entropy()`](../src/autodiff/tensor.py#L137) | Measures how wrong a classifier is | The loss used in every example here | `learning` in plots.py, `main` in reviews.py |
 
 ## nn.py
@@ -57,19 +57,19 @@ Layers and learning rules, built on the engine.
 | Name | What it does | Why it is there | Used by |
 |---|---|---|---|
 | [`class Layer`](../src/autodiff/nn.py#L7) | Anything with numbers to learn | Gives every layer the same way to list them | `Averager` in reviews.py, `Linear`, `Network` |
-| [`.parameters()`](../src/autodiff/nn.py#L8) | Collects all learnable numbers, also from layers inside | The learning rule needs the full list |  |
+| [`.parameters()`](../src/autodiff/nn.py#L8) | Collects all learnable numbers, also from layers inside | The learning rule needs the full list | any code that has one |
 | [`class Linear`](../src/autodiff/nn.py#L19) | Multiplies by a table and adds a shift | The basic layer of every network | `Network.__init__` |
-| [`.__init__()`](../src/autodiff/nn.py#L20) | Fills the table with small random numbers | The right size keeps signals from fading or exploding |  |
-| [`.__call__()`](../src/autodiff/nn.py#L25) | Runs the layer | Lets you write layer(x) |  |
+| [`.__init__()`](../src/autodiff/nn.py#L20) | Fills the table with small random numbers | The right size keeps signals from fading or exploding | runs when you create one |
+| [`.__call__()`](../src/autodiff/nn.py#L25) | Runs the layer | Lets you write layer(x) | runs when you call the object, as in `x(...)` |
 | [`class Network`](../src/autodiff/nn.py#L29) | Linear layers with a bend between them | Without the bends, it could only draw straight lines | `Averager.__init__` in reviews.py, `learning` in plots.py |
-| [`.__init__()`](../src/autodiff/nn.py#L32) | Creates the layers | You give the sizes as a list |  |
-| [`.__call__()`](../src/autodiff/nn.py#L36) | Runs all layers in order | Lets you write network(x) |  |
+| [`.__init__()`](../src/autodiff/nn.py#L32) | Creates the layers | You give the sizes as a list | runs when you create one |
+| [`.__call__()`](../src/autodiff/nn.py#L36) | Runs all layers in order | Lets you write network(x) | runs when you call the object, as in `x(...)` |
 | [`class SGD`](../src/autodiff/nn.py#L44) | Takes a step downhill | The simplest learning rule | the tests, or you |
-| [`.__init__()`](../src/autodiff/nn.py#L47) | Stores the numbers to change and the step size | Set once before training |  |
-| [`.step()`](../src/autodiff/nn.py#L50) | Moves every number against its gradient | Called after every backward |  |
+| [`.__init__()`](../src/autodiff/nn.py#L47) | Stores the numbers to change and the step size | Set once before training | runs when you create one |
+| [`.step()`](../src/autodiff/nn.py#L50) | Moves every number against its gradient | Called after every backward | any code that has one |
 | [`class Adam`](../src/autodiff/nn.py#L55) | Gives every number its own step size | Usually learns faster than SGD | `learning` in plots.py, `main` in reviews.py |
-| [`.__init__()`](../src/autodiff/nn.py#L58) | Stores the numbers and two running averages | Adam needs to remember recent gradients |  |
-| [`.step()`](../src/autodiff/nn.py#L62) | Updates the averages and moves every number | Called after every backward |  |
+| [`.__init__()`](../src/autodiff/nn.py#L58) | Stores the numbers and two running averages | Adam needs to remember recent gradients | runs when you create one |
+| [`.step()`](../src/autodiff/nn.py#L62) | Updates the averages and moves every number | Called after every backward | any code that has one |
 
 ## draw.py
 
@@ -86,8 +86,8 @@ Trains a real classifier with this engine.
 | Name | What it does | Why it is there | Used by |
 |---|---|---|---|
 | [`class Averager`](../src/autodiff/reviews.py#L22) | Averages the word vectors of a review and passes them through a network | A simple model that works well | `main` |
-| [`.__init__()`](../src/autodiff/reviews.py#L23) | Creates the word vectors and the network | All of them are learned |  |
-| [`.__call__()`](../src/autodiff/reviews.py#L27) | Scores a group of reviews, hiding some words while learning | Hiding words stops it from leaning on just a few |  |
+| [`.__init__()`](../src/autodiff/reviews.py#L23) | Creates the word vectors and the network | All of them are learned | runs when you create one |
+| [`.__call__()`](../src/autodiff/reviews.py#L27) | Scores a group of reviews, hiding some words while learning | Hiding words stops it from leaning on just a few | runs when you call the object, as in `x(...)` |
 | [`pad()`](../src/autodiff/reviews.py#L36) | Fills short reviews up to the same length | A table needs rows of equal length | `main`, `right` |
 | [`load()`](../src/autodiff/reviews.py#L43) | Reads the reviews and their labels | From the SST-2 data set | `main` |
 | [`right()`](../src/autodiff/reviews.py#L48) | Says which answers are right | Used for checking and for the final test | `main` |
