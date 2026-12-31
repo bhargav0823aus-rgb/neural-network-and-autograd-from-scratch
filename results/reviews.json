@@ -1,0 +1,61 @@
+{
+  "parameters": 920130,
+  "vocabulary": 14309,
+  "history": [
+    {
+      "round": 1,
+      "loss": 0.5281,
+      "check": 0.7857,
+      "seconds": 28
+    },
+    {
+      "round": 2,
+      "loss": 0.3544,
+      "check": 0.7971,
+      "seconds": 56
+    },
+    {
+      "round": 3,
+      "loss": 0.3129,
+      "check": 0.7985,
+      "seconds": 85
+    },
+    {
+      "round": 4,
+      "loss": 0.293,
+      "check": 0.7966,
+      "seconds": 113
+    },
+    {
+      "round": 5,
+      "loss": 0.2772,
+      "check": 0.7974,
+      "seconds": 138
+    },
+    {
+      "round": 6,
+      "loss": 0.2714,
+      "check": 0.7946,
+      "seconds": 165
+    },
+    {
+      "round": 7,
+      "loss": 0.2581,
+      "check": 0.7932,
+      "seconds": 199
+    },
+    {
+      "round": 8,
+      "loss": 0.2583,
+      "check": 0.7897,
+      "seconds": 237
+    }
+  ],
+  "best_round": 3,
+  "test_sentences": 872,
+  "accuracy": 0.8211,
+  "interval": [
+    0.7959,
+    0.8475
+  ]
+}
