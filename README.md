@@ -1,4 +1,4 @@
-# Tiny Autograd
+# Neural Network and Autograd From Scratch
 
 Every neural network learns the same way. Work out how wrong it is, then nudge its numbers in the direction that makes it less wrong. A network can have millions of numbers, so who works out all those directions?
 
@@ -131,7 +131,7 @@ After 40 steps it has found a nearly straight line. After 500 it has bent the li
 
 | Method | Accuracy on 872 new sentences | 95% interval |
 |---|---|---|
-| Logistic regression ([Good Review, Bad Review](https://github.com/bhargav0823aus-rgb/good-review-bad-review)) | 81.4% | 79.0 to 84.1 |
+| [Logistic regression](https://github.com/bhargav0823aus-rgb/sentiment-analysis-using-logistic-regression) | 81.4% | 79.0 to 84.1 |
 | **This network** | **82.1%** | 79.6 to 84.8 |
 
 A little better, but the intervals overlap, so it may just be luck. Averaging the words still throws away their order, which is the real limit.

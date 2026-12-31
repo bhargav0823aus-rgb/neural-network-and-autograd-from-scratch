@@ -1,5 +1,5 @@
 [project]
-name = "tiny-autograd"
+name = "neural-network-and-autograd-from-scratch"
 version = "0.1.0"
 description = "A small automatic differentiation engine and neural network library in NumPy"
 requires-python = ">=3.10"

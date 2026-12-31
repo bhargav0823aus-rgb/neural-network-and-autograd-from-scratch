@@ -1,4 +1,4 @@
-# Code map: Tiny Autograd
+# Code map: Neural Network and Autograd From Scratch
 
 Every file, class, method and function in this project: what it does, and why it is there.
 
